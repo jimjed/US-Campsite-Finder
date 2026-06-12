@@ -1,0 +1,65 @@
+name: ⛺ Find & Export Campsites
+
+on:
+  workflow_dispatch:
+    inputs:
+      state:
+        description: 'State code to search (e.g. WA, OR, CA)'
+        required: true
+        default: 'WA'
+        type: string
+      start_date:
+        description: 'Start Date (YYYY-MM-DD)'
+        required: true
+        default: '2026-06-19'
+        type: string
+      end_date:
+        description: 'End Date (YYYY-MM-DD)'
+        required: true
+        default: '2026-06-21'
+        type: string
+      nights:
+        description: 'Number of consecutive nights'
+        required: true
+        default: '1'
+        type: string
+
+jobs:
+  search:
+    name: Search & Export Campsites
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Campsite Search
+        env:
+          CAMPSITE_STATE: ${{ inputs.state }}
+          CAMPSITE_START_DATE: ${{ inputs.start_date }}
+          CAMPSITE_END_DATE: ${{ inputs.end_date }}
+          CAMPSITE_NIGHTS: ${{ inputs.nights }}
+        run: |
+          python fetch_availables.py
+
+      - name: Generate Excel Spreadsheet
+        run: |
+          python convert_to_excel.py
+
+      - name: Upload Excel Output
+        uses: actions/upload-artifact@v4
+        with:
+          name: campsite-availability-${{ inputs.state }}-${{ inputs.start_date }}
+          path: campsite_matches.xlsx
+          if-no-files-found: error
