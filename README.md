@@ -124,4 +124,3 @@ Open `campsite_matches.xlsx` in Microsoft Excel, Google Sheets, or Apple Numbers
 1. **Sort by Date / Name**: Columns are pre-sorted by `Facility Name`, `Site Name`, and then `Booking Date`.
 2. **Filter by Equipment**: Click the dropdown in the **Permitted Equipment** column to filter for campgrounds that allow RVs, trailers, or specific length limits.
 3. **Filter by Amenities**: Check or uncheck filters on **Campfire Allowed**, **Pets Allowed**, **Water Hookup**, or **Electric Hookup** to quickly narrow down to preferred campsites.
-
